@@ -1,0 +1,67 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate portal integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check brand spelling, CSP, and font asset
+        run: |
+          python3 -c '
+          import pathlib, re
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          assert "Content-Security-Policy" in html, "Missing CSP"
+          assert "Vazirmatn" in html, "Missing Vazirmatn font"
+          assert "innerHTML" not in html, "Do not use innerHTML"
+          assert "eval(" not in html, "Do not use eval"
+          assert "document.write" not in html, "Do not use document.write"
+          assert "ایران روتر" in html, "Missing official Persian brand name"
+          assert re.search(r"ایران[\u200c\u200d\u200e\u200f]+روتر|ایرانروتر", html) is None, "Use plain space in ایران روتر"
+          font = pathlib.Path("assets/fonts/Vazirmatn-Variable.woff2")
+          assert font.is_file() and font.stat().st_size > 50000, "Missing Vazirmatn woff2 font"
+          print("Portal validation passed.")
+          '
+
+  deploy:
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Stage public site files
+        run: |
+          mkdir -p _site
+          cp index.html 404.html .nojekyll _site/
+          cp -r assets _site/
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

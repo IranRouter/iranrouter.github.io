@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+  <title>پروژه‌های متن‌باز ایران روتر | IranRouter Open Source</title>
+  <meta name="description" content="مخازن رسمی متن‌باز ایران روتر (iranrouter.com): نمونه‌کدهای API (Python، Node.js، Go)، تنظیم ابزارهای کدنویسی (Cursor، Claude Code، opencode)، ربات دستیار تلگرام و پایگاه داده مدل‌ها.">
+  <link rel="canonical" href="https://iranrouter.github.io/">
+  <meta property="og:title" content="پروژه‌های متن‌باز ایران روتر | IranRouter Open Source">
+  <meta property="og:description" content="مخازن رسمی متن‌باز ایران روتر برای توسعه‌دهندگان ایرانی: با یک کلید ir- و پرداخت ریالی به بیش از ۵۷۰ مدل هوش مصنوعی وصل شوید.">
+  <meta property="og:url" content="https://iranrouter.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("./assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy-deep: #142444;
+      --navy: #27457f;
+      --navy-bright: #3561b0;
+      --signal: #8fb0ee;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #edf1f8;
+      --text: #111b2e;
+      --muted: #4b5a75;
+      --line: #d6deec;
+      --code-bg: #0e1729;
+      --code-fg: #e4ecfa;
+      --selection: #c7dafc;
+      --focus: #3561b0;
+      --shadow-soft: 0 10px 30px -12px rgba(20, 36, 68, 0.14);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a111f;
+        --surface: #111a2e;
+        --surface-alt: #18253f;
+        --text: #eaf0fb;
+        --muted: #9eb0cf;
+        --line: #233352;
+        --code-bg: #070c17;
+        --selection: #2a487f;
+        --focus: #8fb0ee;
+        --shadow-soft: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a111f;
+      --surface: #111a2e;
+      --surface-alt: #18253f;
+      --text: #eaf0fb;
+      --muted: #9eb0cf;
+      --line: #233352;
+      --code-bg: #070c17;
+      --selection: #2a487f;
+      --focus: #8fb0ee;
+      --shadow-soft: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: var(--selection); color: var(--text); }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      font-feature-settings: "tnum" 1;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    a {
+      color: var(--navy);
+      text-underline-offset: 4px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) a { color: #9fc0f7; }
+    }
+    :root[data-theme="dark"] a { color: #9fc0f7; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, var(--navy-bright) 100%);
+      color: #ffffff;
+      padding: 28px 0 68px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #dbe8ff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.9rem, 4.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      color: #d9e6fc;
+      font-size: 1.08rem;
+      max-width: 62ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy-deep);
+    }
+    .btn-primary:hover { background: #eaf1ff; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Sections */
+    main { padding: 52px 0 64px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 60ch;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .chip:hover { color: var(--text); border-color: var(--navy-bright); }
+    .chip[aria-pressed="true"] {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .search-input {
+      min-width: 240px;
+      flex: 0 1 280px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .search-input::placeholder { color: var(--muted); }
+
+    /* Repository list */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .repo-grid { grid-template-columns: 1fr; }
+    }
+
+    .repo-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .repo-item:hover {
+      border-color: var(--navy-bright);
+      transform: translateY(-2px);
+    }
+
+    .repo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .repo-name {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .repo-tag {
+      background: var(--surface-alt);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .repo-tag { color: #b6cffc; }
+    }
+    :root[data-theme="dark"] .repo-tag { color: #b6cffc; }
+
+    .repo-desc {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .repo-desc-en {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .repo-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .repo-link-primary {
+      background: var(--navy);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+    }
+    .repo-link-primary:hover { background: var(--navy-bright); }
+
+    .repo-link-secondary {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .repo-link-secondary:hover { text-decoration: underline; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* Quickstart code panel */
+    .quickstart {
+      margin-top: 56px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .copy-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--navy-bright); }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 36px 0 42px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-note { margin: 10px 0 0; font-size: 0.86rem; }
+    .en-note { direction: ltr; text-align: left; margin: 6px 0 0; font-size: 0.84rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .repo-item, .nav-link, .theme-btn, .chip { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "IranRouter",
+    "alternateName": ["ایران روتر", "Iran Router"],
+    "url": "https://iranrouter.com/fa",
+    "sameAs": [
+      "https://github.com/IranRouter",
+      "https://iranrouter.github.io/",
+      "https://t.me/IranRouter",
+      "https://x.com/IranRouter",
+      "https://instagram.com/IranRouter",
+      "https://youtube.com/@IranRouter",
+      "https://ble.ir/IranRouter"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <svg class="hero-bg" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="1180" cy="-160" r="460" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"></circle>
+      <circle cx="1180" cy="-160" r="560" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"></circle>
+      <circle cx="1180" cy="-160" r="660" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1.5"></circle>
+      <path d="M120 340 C220 340 240 270 330 270 M1120 310 C1210 310 1230 220 1340 220" fill="none" stroke="#8fb0ee" stroke-opacity="0.28" stroke-width="2"></path>
+      <circle cx="120" cy="340" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
+      <circle cx="330" cy="270" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
+      <circle cx="1120" cy="310" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
+      <circle cx="1340" cy="220" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
+    </svg>
+
+    <div class="container">
+      <div class="topbar">
+        <a class="brand-link" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=header-logo" aria-label="ایران روتر">
+          <svg class="brand-mark" viewBox="0 0 360 80" fill="currentColor" aria-hidden="true">
+            <rect x="53.42" y="6.47" width="7.93" height="25.64" transform="translate(76.67 -38.1) rotate(90)"></rect>
+            <path d="M22.46,41v7.93s52.42,0,52.42,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39H22.46Z"></path>
+            <path d="M27.4,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7L0,55.85l13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <path d="M94.45,29.03v7.31c0,6.42,4.8,11.72,11.01,12.48.51.08,1.04.11,1.57.11h23.13s0-7.93,0-7.93h-19.32c-2.92,0-5.29-2.32-5.38-5.22v-6.19c0-3.55,2.88-6.43,6.43-6.43h29.5s0-7.92,0-7.92h-33.15c-.96,0-1.89.1-2.79.28-6.28,1.29-11,6.85-11,13.51Z"></path>
+            <path d="M141.44,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <path d="M159.44,15.24v37.2c0,3.33-1.59,6.45-4.27,8.42l-24.25,18.37-6.36-8.55,16.51-12.55,2.39-1.8,1.19-.91s.08-.07.12-.1c2.31-1.98,3.66-4.87,3.66-7.94V15.24h11.01Z"></path>
+            <rect x="299.51" y="47.65" width="7.93" height="25.64" transform="translate(363.94 -243) rotate(90)"></rect>
+            <rect x="240.63" width="11.01" height="48.93"></rect>
+            <rect x="344.57" width="11.01" height="48.93"></rect>
+            <rect x="196.08" y="13.7" width="7.93" height="11.01" transform="translate(219.25 -180.84) rotate(90)"></rect>
+            <path d="M194.9,56.5v7.93s14.59,0,14.59,0c13.32,0,24.11-10.79,24.11-24.11V15.24s-11,0-11,0v24.34c0,9.34-7.57,16.92-16.92,16.92h-10.78Z"></path>
+            <path d="M205.18,56.5v7.93h-14.59c-13.32,0-24.11-10.79-24.11-24.11V15.24h11v24.34c0,9.34,7.57,16.92,16.92,16.92h10.78Z"></path>
+            <path d="M275.51,41v7.93s49.49,0,49.49,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39h-45.68Z"></path>
+            <path d="M277.63,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+          </svg>
+        </a>
+
+        <nav class="nav-actions" aria-label="پیوندهای اصلی">
+          <a class="nav-link" href="https://iranrouter.com/fa/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-docs">مستندات</a>
+          <a class="nav-link" href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-models">مدل‌ها</a>
+          <a class="nav-link" href="https://github.com/IranRouter">گیت‌هاب</a>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="تغییر تم صفحه">تم تیره</button>
+        </nav>
+      </div>
+
+      <div class="hero-content">
+        <h1>پروژه‌های متن‌باز ایران روتر</h1>
+        <p>مجموعه رسمی ابزارها، نمونه‌کدها، فایل‌های تنظیم و قالب‌های آماده برای اتصال سریع و امن به بیش از ۵۷۰ مدل هوش مصنوعی با یک کلید <code>ir-</code> و پرداخت ریالی در <strong>iranrouter.com</strong>.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#projects">مرور پروژه‌ها</a>
+          <a class="btn btn-ghost" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=hero-cta">ورود به سایت رسمی ایران روتر</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="projects-heading">مخازن رسمی و آماده استفاده</h2>
+          <p>تمام مخازن با تست‌های آفلاین، اسکن امنیتی خودکار و مستندات دوزبانه فارسی و انگلیسی نگهداری می‌شوند.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="chips" role="group" aria-label="فیلتر بر اساس دسته">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">همه</button>
+          <button type="button" class="chip" data-filter="api" aria-pressed="false">نمونه‌کد API</button>
+          <button type="button" class="chip" data-filter="coding" aria-pressed="false">ابزارهای کدنویسی</button>
+          <button type="button" class="chip" data-filter="bot" aria-pressed="false">ربات و اتوماسیون</button>
+          <button type="button" class="chip" data-filter="data" aria-pressed="false">کاتالوگ مدل‌ها</button>
+        </div>
+        <input type="search" id="search-input" class="search-input" placeholder="جست‌وجو در پروژه‌ها (مثلاً تلگرام، Cursor، Go)..." aria-label="جست‌وجو در پروژه‌ها">
+      </div>
+
+      <div class="repo-grid" id="repo-grid"></div>
+    </section>
+
+    <section class="quickstart" aria-labelledby="quickstart-heading">
+      <div class="section-head" style="margin-bottom: 4px;">
+        <div>
+          <h2 id="quickstart-heading">شروع در یک دقیقه</h2>
+          <p>درگاه ایران روتر با OpenAI SDK سازگار است؛ فقط آدرس پایه را روی <code>https://iranrouter.com/v1</code> و کلید <code>ir-</code> خود را تنظیم کنید.</p>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <div class="tabs" role="tablist" aria-label="نمونه کد">
+          <button type="button" class="tab" role="tab" data-lang="python" aria-selected="true">Python</button>
+          <button type="button" class="tab" role="tab" data-lang="node" aria-selected="false">Node.js</button>
+          <button type="button" class="tab" role="tab" data-lang="curl" aria-selected="false">cURL</button>
+          <button type="button" class="tab" role="tab" data-lang="claude" aria-selected="false">Claude Code</button>
+        </div>
+        <button type="button" class="copy-btn" id="copy-code">کپی کد</button>
+      </div>
+      <pre id="code-output" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>ایران روتر | IranRouter Open Source</strong>
+          <p class="footer-note">تنها وب‌سایت رسمی برند ایران روتر <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-fa">iranrouter.com</a> است.</p>
+          <p class="en-note">Official AI API gateway for Iran — one ir- key for 570+ models, paid in Rial.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-docs">شروع سریع</a>
+          <a href="https://iranrouter.com/en/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-docs-en">Docs (EN)</a>
+          <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-models">فهرست مدل‌ها</a>
+          <a href="https://github.com/IranRouter">GitHub</a>
+          <a href="https://t.me/IranRouter">Telegram</a>
+          <a href="https://x.com/IranRouter">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var REPOS = [
+        {
+          name: "ai-coding-setup",
+          category: "coding",
+          tag: "ابزارهای کدنویسی",
+          desc: "فایل‌های تنظیم آماده برای Claude Code، opencode، Codex CLI، Continue، Cursor و Cline همراه با ابزار بررسی آفلاین و تولیدکننده مرورگری کانفیگ.",
+          descEn: "Ready-to-use configs, offline setup checker, and browser config generator for popular AI coding tools.",
+          primaryLabel: "باز کردن تولیدکننده کانفیگ",
+          primaryUrl: "https://iranrouter.github.io/ai-coding-setup/",
+          repoUrl: "https://github.com/IranRouter/ai-coding-setup",
+          keywords: "cursor claude code opencode codex continue cline کدنویسی تنظیمات"
+        },
+        {
+          name: "telegram-ai-bot-template",
+          category: "bot",
+          tag: "ربات و اتوماسیون",
+          desc: "قالب ربات دستیار هوش مصنوعی تلگرام بدون وابستگی خارجی؛ دارای حافظه SQLite، تغییر مدل (/model)، شخصیت‌های آماده (/persona)، سقف مصرف روزانه و Docker امن.",
+          descEn: "Zero-dependency, hardened Telegram AI assistant template with SQLite memory, model switcher, personas, budgets, and Docker.",
+          primaryLabel: "مشاهده مخزن",
+          primaryUrl: "https://github.com/IranRouter/telegram-ai-bot-template",
+          repoUrl: "https://github.com/IranRouter/telegram-ai-bot-template",
+          keywords: "telegram bot assistant docker sqlite ربات دستیار اتوماتیک تلگرام"
+        },
+        {
+          name: "examples",
+          category: "api",
+          tag: "نمونه‌کد API",
+          desc: "نمونه‌کدهای رسمی اتصال به API ایران روتر در Python، Node.js و Go همراه با استریم SSE، فراخوانی تابع (Function Calling)، راهنمای Claude Code و n8n.",
+          descEn: "Official API examples in Python, Node.js, and Go with streaming, function calling, offline tests, and CI.",
+          primaryLabel: "مشاهده مخزن",
+          primaryUrl: "https://github.com/IranRouter/examples",
+          repoUrl: "https://github.com/IranRouter/examples",
+          keywords: "python node javascript go n8n claude code streaming function calling نمونه کد"
+        },
+        {
+          name: "models.dev",
+          category: "data",
+          tag: "کاتالوگ مدل‌ها",
+          desc: "پایگاه داده متن‌باز و ساختاریافته مدل‌های هوش مصنوعی برای توسعه‌دهندگان و ابزارهای سازگار با کاتالوگ مدل‌ها.",
+          descEn: "An open-source database of AI models maintained with IranRouter compatibility.",
+          primaryLabel: "مشاهده مخزن",
+          primaryUrl: "https://github.com/IranRouter/models.dev",
+          repoUrl: "https://github.com/IranRouter/models.dev",
+          keywords: "models database catalog مدلها کاتالوگ پایگاه داده"
+        }
+      ];
+
+      var SNIPPETS = {
+        python: [
+          'from openai import OpenAI',
+          '',
+          'client = OpenAI(',
+          '    api_key="ir-...",',
+          '    base_url="https://iranrouter.com/v1",',
+          ')',
+          'resp = client.chat.completions.create(',
+          '    model="deepseek/deepseek-v4-flash:free",',
+          '    messages=[{"role": "user", "content": "سلام! خودت را معرفی کن."}],',
+          ')',
+          'print(resp.choices[0].message.content)'
+        ].join("\n"),
+        node: [
+          'import OpenAI from "openai";',
+          '',
+          'const client = new OpenAI({',
+          '  apiKey: process.env.IRANROUTER_API_KEY,',
+          '  baseURL: "https://iranrouter.com/v1",',
+          '});',
+          'const resp = await client.chat.completions.create({',
+          '  model: "deepseek/deepseek-v4-flash:free",',
+          '  messages: [{ role: "user", content: "سلام! خودت را معرفی کن." }],',
+          '});',
+          'console.log(resp.choices[0].message.content);'
+        ].join("\n"),
+        curl: [
+          'curl https://iranrouter.com/v1/chat/completions \\',
+          '  -H "Authorization: Bearer $IRANROUTER_API_KEY" \\',
+          '  -H "Content-Type: application/json" \\',
+          '  -d \'{"model":"deepseek/deepseek-v4-flash:free","messages":[{"role":"user","content":"Hello"}]}\''
+        ].join("\n"),
+        claude: [
+          'export ANTHROPIC_BASE_URL="https://iranrouter.com/anthropic"',
+          'export ANTHROPIC_API_KEY="ir-..."',
+          'export ANTHROPIC_MODEL="anthropic/claude-sonnet-4.6"',
+          'claude'
+        ].join("\n")
+      };
+
+      var activeFilter = "all";
+      var gridEl = document.getElementById("repo-grid");
+      var searchEl = document.getElementById("search-input");
+      var codeOutEl = document.getElementById("code-output");
+      var copyBtn = document.getElementById("copy-code");
+      var themeBtn = document.getElementById("theme-toggle");
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderRepos() {
+        while (gridEl.firstChild) {
+          gridEl.removeChild(gridEl.firstChild);
+        }
+        var query = (searchEl.value || "").trim().toLowerCase();
+        var filtered = REPOS.filter(function (repo) {
+          if (activeFilter !== "all" && repo.category !== activeFilter) return false;
+          if (!query) return true;
+          var haystack = (repo.name + " " + repo.desc + " " + repo.descEn + " " + repo.keywords).toLowerCase();
+          return haystack.indexOf(query) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.appendChild(el("div", "empty-state", "پروژه‌ای با این فیلتر پیدا نشد. عبارت جست‌وجو را تغییر دهید."));
+          return;
+        }
+
+        filtered.forEach(function (repo) {
+          var card = el("article", "repo-item");
+          var body = el("div");
+          var top = el("div", "repo-top");
+          top.appendChild(el("h3", "repo-name", repo.name));
+          top.appendChild(el("span", "repo-tag", repo.tag));
+          body.appendChild(top);
+          body.appendChild(el("p", "repo-desc", repo.desc));
+          body.appendChild(el("p", "repo-desc-en", repo.descEn));
+
+          var links = el("div", "repo-links");
+          var primary = el("a", "repo-link-primary", repo.primaryLabel);
+          primary.href = repo.primaryUrl;
+          links.appendChild(primary);
+
+          if (repo.primaryUrl !== repo.repoUrl) {
+            var secondary = el("a", "repo-link-secondary", "کد منبع در GitHub");
+            secondary.href = repo.repoUrl;
+            links.appendChild(secondary);
+          }
+
+          card.appendChild(body);
+          card.appendChild(links);
+          gridEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          activeFilter = chip.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".chip").forEach(function (c) {
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+          renderRepos();
+        });
+      });
+
+      searchEl.addEventListener("input", renderRepos);
+
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var lang = tab.getAttribute("data-lang") || "python";
+          document.querySelectorAll(".tab").forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          codeOutEl.textContent = SNIPPETS[lang] || SNIPPETS.python;
+        });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!navigator.clipboard) {
+          copyBtn.textContent = "دستی کپی کنید";
+          return;
+        }
+        navigator.clipboard.writeText(codeOutEl.textContent).then(function () {
+          copyBtn.textContent = "کپی شد";
+          setTimeout(function () { copyBtn.textContent = "کپی کد"; }, 1600);
+        });
+      });
+
+      function applyTheme(theme) {
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+          (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        themeBtn.textContent = isDark ? "تم روشن" : "تم تیره";
+      }
+
+      try {
+        var saved = localStorage.getItem("ir-gh-theme");
+        if (saved === "dark" || saved === "light") applyTheme(saved);
+        else applyTheme("");
+      } catch (e) {
+        applyTheme("");
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var currentDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+          (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var next = currentDark ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("ir-gh-theme", next); } catch (e) {}
+      });
+
+      codeOutEl.textContent = SNIPPETS.python;
+      renderRepos();
+    })();
+  </script>
+</body>
+</html>
