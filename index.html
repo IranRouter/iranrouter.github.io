@@ -616,6 +616,12 @@
       background: var(--card-alt);
     }
 
+    @media (min-width: 821px) {
+      .repo-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
     .repo-head {
       display: flex;
       align-items: center;
