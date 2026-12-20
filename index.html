@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
-  <title>پروژه‌های متن‌باز ایران روتر | IranRouter Open Source</title>
-  <meta name="description" content="مخازن رسمی متن‌باز ایران روتر (iranrouter.com): نمونه‌کدهای API (Python، Node.js، Go)، تنظیم ابزارهای کدنویسی (Cursor، Claude Code، opencode)، ربات دستیار تلگرام و پایگاه داده مدل‌ها.">
+  <title>ایران روتر | پروژه‌های متن‌باز، نمونه‌کدها و ابزارهای API</title>
+  <meta name="description" content="پرتال رسمی پروژه‌های متن‌باز ایران روتر (iranrouter.com): نمونه‌کدهای API (Python، Node.js، Go)، تنظیم Cursor و Claude Code و opencode، ربات دستیار تلگرام و پایگاه داده مدل‌ها.">
   <link rel="canonical" href="https://iranrouter.github.io/">
-  <meta property="og:title" content="پروژه‌های متن‌باز ایران روتر | IranRouter Open Source">
-  <meta property="og:description" content="مخازن رسمی متن‌باز ایران روتر برای توسعه‌دهندگان ایرانی: با یک کلید ir- و پرداخت ریالی به بیش از ۵۷۰ مدل هوش مصنوعی وصل شوید.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta property="og:title" content="ایران روتر | پروژه‌های متن‌باز و ابزارهای API">
+  <meta property="og:description" content="پرتال رسمی مخازن متن‌باز ایران روتر: با یک کلید ir- و پرداخت ریالی به بیش از ۵۷۰ مدل هوش مصنوعی وصل شوید.">
   <meta property="og:url" content="https://iranrouter.github.io/">
+  <meta property="og:site_name" content="IranRouter">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
   <style>
@@ -22,194 +24,327 @@
     }
 
     :root {
-      --navy-deep: #142444;
-      --navy: #27457f;
-      --navy-bright: #3561b0;
-      --signal: #8fb0ee;
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --surface-alt: #edf1f8;
-      --text: #111b2e;
-      --muted: #4b5a75;
-      --line: #d6deec;
-      --code-bg: #0e1729;
-      --code-fg: #e4ecfa;
-      --selection: #c7dafc;
-      --focus: #3561b0;
-      --shadow-soft: 0 10px 30px -12px rgba(20, 36, 68, 0.14);
-      --radius: 14px;
+      --paper: #ffffff;
+      --card: #ffffff;
+      --card-alt: #f8f9fc;
+      --well: #f4f6fb;
+      --terminal: #1c212b;
+      --terminal-head: #232936;
+      --terminal-line: #2c3341;
+      --terminal-ink: #d7dbe6;
+      --night: #101829;
+      --night-2: #202c42;
+      --ink: #151a26;
+      --ink-2: #465268;
+      --ink-3: #606b7d;
+      --line: #eaecf0;
+      --line-strong: #d2d7e0;
+      --brand: #27457f;
+      --brand-strong: #192e56;
+      --brand-bright: #4c78c2;
+      --brand-tint: #eef3fb;
+      --brand-line: #dce6f7;
+      --copper: #c7682b;
+      --copper-hover: #af5922;
+      --copper-light: #f0a35e;
+      --copper-tint: #fff3e8;
+      --copper-ink: #8f4319;
+      --focus: #4c78c2;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius: 0px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0a111f;
-        --surface: #111a2e;
-        --surface-alt: #18253f;
-        --text: #eaf0fb;
-        --muted: #9eb0cf;
-        --line: #233352;
-        --code-bg: #070c17;
-        --selection: #2a487f;
-        --focus: #8fb0ee;
-        --shadow-soft: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+        --paper: #0d1424;
+        --card: #141d30;
+        --card-alt: #172034;
+        --well: rgba(255, 255, 255, 0.05);
+        --terminal: #0f1522;
+        --terminal-head: #151d2e;
+        --terminal-line: #27324a;
+        --night: #080d18;
+        --night-2: #1a2438;
+        --ink: #eceef6;
+        --ink-2: #a9b2c6;
+        --ink-3: #8790a6;
+        --line: rgba(180, 195, 235, 0.14);
+        --line-strong: rgba(180, 195, 235, 0.28);
+        --brand: #8fb0ee;
+        --brand-strong: #b3cbf7;
+        --brand-bright: #8fb2f5;
+        --brand-tint: rgba(102, 140, 220, 0.14);
+        --brand-line: rgba(143, 176, 238, 0.26);
+        --copper: #d77a3c;
+        --copper-hover: #e1884d;
+        --copper-tint: rgba(240, 163, 94, 0.15);
+        --copper-ink: #f0a35e;
       }
     }
 
     :root[data-theme="dark"] {
-      --bg: #0a111f;
-      --surface: #111a2e;
-      --surface-alt: #18253f;
-      --text: #eaf0fb;
-      --muted: #9eb0cf;
-      --line: #233352;
-      --code-bg: #070c17;
-      --selection: #2a487f;
-      --focus: #8fb0ee;
-      --shadow-soft: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+      --paper: #0d1424;
+      --card: #141d30;
+      --card-alt: #172034;
+      --well: rgba(255, 255, 255, 0.05);
+      --terminal: #0f1522;
+      --terminal-head: #151d2e;
+      --terminal-line: #27324a;
+      --night: #080d18;
+      --night-2: #1a2438;
+      --ink: #eceef6;
+      --ink-2: #a9b2c6;
+      --ink-3: #8790a6;
+      --line: rgba(180, 195, 235, 0.14);
+      --line-strong: rgba(180, 195, 235, 0.28);
+      --brand: #8fb0ee;
+      --brand-strong: #b3cbf7;
+      --brand-bright: #8fb2f5;
+      --brand-tint: rgba(102, 140, 220, 0.14);
+      --brand-line: rgba(143, 176, 238, 0.26);
+      --copper: #d77a3c;
+      --copper-hover: #e1884d;
+      --copper-tint: rgba(240, 163, 94, 0.15);
+      --copper-ink: #f0a35e;
     }
 
-    * { box-sizing: border-box; }
-    ::selection { background: var(--selection); color: var(--text); }
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--brand-tint); color: var(--brand-strong); }
 
     html {
       scroll-behavior: smooth;
       font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
     }
 
     body {
       margin: 0;
       font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       line-height: 1.75;
-      min-height: 100vh;
       font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select { font-family: inherit; }
 
     a {
-      color: var(--navy);
+      color: var(--brand);
       text-underline-offset: 4px;
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) a { color: #9fc0f7; }
-    }
-    :root[data-theme="dark"] a { color: #9fc0f7; }
 
     :focus-visible {
       outline: 2px solid var(--focus);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 22px;
+    .i {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
     }
 
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, var(--navy-bright) 100%);
-      color: #ffffff;
-      padding: 28px 0 68px;
-    }
-
-    .hero-bg {
+    .skip {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+      inset-inline-start: -9999px;
+      top: 0;
+      background: var(--night);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip:focus { inset-inline-start: 0; }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
+    /* Top Header (mirrors iranrouter.com) */
     .topbar {
-      position: relative;
-      z-index: 1;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-in {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 52px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .brand-link {
+    .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: #ffffff;
+      color: var(--ink);
       text-decoration: none;
+      flex: 0 0 auto;
     }
 
-    .brand-mark {
-      height: 30px;
+    .brand-logo svg {
+      height: 28px;
       width: auto;
       display: block;
     }
 
-    .nav-actions {
+    .main-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    .nav-link {
-      color: #dbe8ff;
+    .main-nav a {
+      color: var(--ink-2);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 9px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .nav-link:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+      white-space: nowrap;
     }
 
-    .theme-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .top-end {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .btn-chat {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.18s ease;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      background: var(--brand-tint);
+      color: var(--brand);
+      border: 1px solid var(--brand-line);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.16s var(--ease);
+      white-space: nowrap;
     }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-chat:hover { background: var(--brand-line); }
 
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
+    .sq-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .sq-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--well);
+    }
+
+    .btn-key {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      background: var(--night);
+      color: #ffffff;
+      border: 1px solid var(--night);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.16s var(--ease);
+    }
+    .btn-key:hover { background: var(--night-2); }
+
+    @media (max-width: 960px) {
+      .main-nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar-in { padding: 0 14px; height: 60px; }
+      .btn-chat { display: none; }
+      .btn-key span.long { display: none; }
+      .btn-key span.short { display: inline; }
+    }
+    @media (min-width: 561px) {
+      .btn-key span.short { display: none; }
+    }
+
+    /* Hero (mirrors screenshot 1) */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding: 36px 0 28px; }
+      .hero-top {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 30px;
+      }
     }
 
     .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(1.9rem, 4.2vw, 2.95rem);
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 3.15rem);
       font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--ink);
       text-wrap: balance;
     }
 
-    .hero p {
-      margin: 0 0 28px;
-      color: #d9e6fc;
-      font-size: 1.08rem;
-      max-width: 62ch;
+    .hero-copy p {
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+      color: var(--ink-2);
+      line-height: 1.85;
     }
 
-    .hero-ctas {
+    .mark {
+      background: var(--copper-tint);
+      color: var(--copper-ink);
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -218,308 +353,534 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 11px;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 46px;
+      padding: 0 20px;
       text-decoration: none;
+      font-size: 0.94rem;
       font-weight: 700;
-      font-size: 0.96rem;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
     }
-    .btn:hover { transform: translateY(-1px); }
 
-    .btn-primary {
-      background: #ffffff;
-      color: var(--navy-deep);
-    }
-    .btn-primary:hover { background: #eaf1ff; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-copper {
+      background: var(--copper);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.34);
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-copper:hover { background: var(--copper-hover); }
 
-    /* Sections */
-    main { padding: 52px 0 64px; }
+    .btn-soft {
+      background: var(--well);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-soft:hover {
+      border-color: var(--line-strong);
+      background: var(--brand-tint);
+      color: var(--brand-strong);
+    }
+
+    .tri {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+
+    /* Dramatic Brand Stage Banner (exact echo of screenshot 1) */
+    .stage {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 52% 95% at 14% 48%, rgba(215, 122, 60, 0.56) 0%, rgba(199, 104, 43, 0.18) 38%, transparent 72%),
+        linear-gradient(112deg, #1b2f58 0%, #27457f 52%, #13213e 100%);
+      color: #ffffff;
+      border: 1px solid #1f335c;
+    }
+
+    .stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .stage-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 40px 36px 96px;
+      max-width: 780px;
+    }
+
+    @media (max-width: 720px) {
+      .stage-stats {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 30px 22px 44px;
+      }
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 4px;
+    }
+
+    .stat dt {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+    }
+
+    .stat dd {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    /* Interlocking Sharp Tile Strip (matches screenshot 1's bottom logo mosaic) */
+    .mosaic {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(16, 24, 41, 0.45);
+    }
+
+    @media (max-width: 860px) {
+      .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 62px;
+      padding: 12px 14px;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      direction: ltr;
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .tile.lit {
+      background: rgba(45, 78, 145, 0.65);
+    }
+
+    .tile:hover {
+      background: rgba(199, 104, 43, 0.85);
+      color: #ffffff;
+    }
+
+    /* Main Sections */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
 
     .section-head {
       display: flex;
-      justify-content: space-between;
       align-items: flex-end;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
       font-weight: 800;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .section-head p {
       margin: 6px 0 0;
-      color: var(--muted);
       font-size: 0.96rem;
+      color: var(--ink-2);
       max-width: 60ch;
     }
 
-    /* Controls */
-    .controls {
+    /* Filter & Search Bar */
+    .toolbar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-    .chip:hover { color: var(--text); border-color: var(--navy-bright); }
-    .chip[aria-pressed="true"] {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    .search-input {
-      min-width: 240px;
-      flex: 0 1 280px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-    .search-input::placeholder { color: var(--muted); }
-
-    /* Repository list */
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 780px) {
-      .repo-grid { grid-template-columns: 1fr; }
-    }
-
-    .repo-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .repo-item:hover {
-      border-color: var(--navy-bright);
-      transform: translateY(-2px);
-    }
-
-    .repo-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .repo-name {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .repo-tag {
-      background: var(--surface-alt);
-      color: var(--navy);
-      border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .repo-tag { color: #b6cffc; }
-    }
-    :root[data-theme="dark"] .repo-tag { color: #b6cffc; }
-
-    .repo-desc {
-      margin: 0 0 10px;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-
-    .repo-desc-en {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-      direction: ltr;
-      text-align: left;
-    }
-
-    .repo-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .repo-link-primary {
-      background: var(--navy);
-      color: #ffffff !important;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 9px;
-    }
-    .repo-link-primary:hover { background: var(--navy-bright); }
-
-    .repo-link-secondary {
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .repo-link-secondary:hover { text-decoration: underline; }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--muted);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
-    }
-
-    /* Quickstart code panel */
-    .quickstart {
-      margin-top: 56px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .tab-bar {
-      display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 18px 0 12px;
+      margin-bottom: 0;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      background: var(--card-alt);
     }
 
     .tabs {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
     }
 
     .tab {
-      background: var(--surface-alt);
-      color: var(--muted);
+      background: transparent;
+      color: var(--ink-2);
       border: 0;
-      border-radius: 8px;
-      padding: 7px 14px;
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 2px solid transparent;
+      padding: 13px 18px;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
+      transition: color 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .tab:hover {
+      color: var(--ink);
+      background: var(--well);
     }
     .tab[aria-selected="true"] {
-      background: var(--navy);
-      color: #ffffff;
+      background: var(--card);
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+      font-weight: 700;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      min-width: 240px;
+      flex: 0 1 300px;
+      color: var(--ink-3);
+      background: var(--card);
+      border-inline-start: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      .search-box {
+        flex: 1 1 100%;
+        border-inline-start: 0;
+        border-top: 1px solid var(--line);
+        height: 46px;
+      }
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.9rem;
+      padding: 10px 0;
+      outline: none;
+    }
+    .search-box input::placeholder { color: var(--ink-3); }
+
+    /* Architectural 1px Repo Grid (mirrors screenshot 2 docs grid) */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-inline-start: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    @media (max-width: 820px) {
+      .repo-grid { grid-template-columns: 1fr; }
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px;
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s var(--ease);
+    }
+
+    .repo-card:hover {
+      background: var(--card-alt);
+    }
+
+    .repo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .repo-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .repo-ico {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--copper-tint);
+      color: var(--copper);
+      border: 1px solid var(--line);
+      flex: 0 0 auto;
+    }
+
+    .repo-title {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--ink);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .repo-cat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--well);
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .repo-desc {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+
+    .repo-desc-en {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-3);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .repo-meta-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .repo-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .repo-action:hover {
+      color: var(--copper);
+    }
+
+    .repo-sub {
+      color: var(--ink-3);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .repo-sub:hover { color: var(--ink); text-decoration: underline; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--ink-2);
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Quickstart + Terminal (exact match to screenshot 2 code block) */
+    .split-code {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .split-code { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    .doc-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: color 0.16s var(--ease), padding-inline-start 0.16s var(--ease);
+    }
+    .doc-row:hover {
+      color: var(--brand);
+      padding-inline-start: 6px;
+    }
+
+    .terminal {
+      background: var(--terminal);
+      border: 1px solid var(--terminal-line);
+      color: var(--terminal-ink);
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--terminal-head);
+      border-bottom: 1px solid var(--terminal-line);
+      padding: 0 12px;
+      min-height: 46px;
+    }
+
+    .term-tabs {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .term-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: #9ba5b8;
+      padding: 12px 12px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      direction: ltr;
+      cursor: pointer;
+    }
+    .term-tab:hover { color: #ffffff; }
+    .term-tab[aria-selected="true"] {
+      color: var(--copper-light);
+      border-bottom-color: var(--copper-light);
     }
 
     .copy-btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4e8f2;
+      border: 1px solid var(--terminal-line);
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .copy-btn:hover { border-color: var(--navy-bright); }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
     pre {
       margin: 0;
-      background: var(--code-bg);
-      color: var(--code-fg);
-      border-radius: 12px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       overflow-x: auto;
       direction: ltr;
       text-align: left;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.87rem;
-      line-height: 1.6;
+      line-height: 1.7;
+      color: var(--terminal-ink);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--line);
-      background: var(--surface);
-      padding: 36px 0 42px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      background: var(--card-alt);
+      padding: 48px 0 36px;
+      color: var(--ink-2);
+      font-size: 0.9rem;
     }
 
-    .footer-grid {
+    .foot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+
+    .foot-col h3 {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .foot-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .foot-col a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .foot-col a:hover { color: var(--brand); text-decoration: underline; }
+
+    .foot-bottom {
+      padding-top: 20px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-3);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-links a { text-decoration: none; font-weight: 600; }
-    .footer-links a:hover { text-decoration: underline; }
-    .footer-note { margin: 10px 0 0; font-size: 0.86rem; }
-    .en-note { direction: ltr; text-align: left; margin: 6px 0 0; font-size: 0.84rem; }
+    .foot-bottom a { color: var(--ink-2); text-decoration: none; }
+    .foot-bottom a:hover { color: var(--brand); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .repo-item, .nav-link, .theme-btn, .chip { transition: none; }
+      * { transition: none !important; }
     }
   </style>
   <script type="application/ld+json">
@@ -529,41 +890,44 @@
     "name": "IranRouter",
     "alternateName": ["ایران روتر", "Iran Router"],
     "url": "https://iranrouter.com/fa",
+    "logo": "https://iranrouter.github.io/favicon.svg",
     "sameAs": [
       "https://github.com/IranRouter",
       "https://iranrouter.github.io/",
       "https://t.me/IranRouter",
+      "https://ble.ir/IranRouter",
       "https://x.com/IranRouter",
       "https://instagram.com/IranRouter",
-      "https://youtube.com/@IranRouter",
-      "https://ble.ir/IranRouter"
+      "https://youtube.com/@IranRouter"
     ]
   }
   </script>
 </head>
 <body>
-  <header class="hero">
-    <svg class="hero-bg" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle cx="1180" cy="-160" r="460" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"></circle>
-      <circle cx="1180" cy="-160" r="560" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"></circle>
-      <circle cx="1180" cy="-160" r="660" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1.5"></circle>
-      <path d="M120 340 C220 340 240 270 330 270 M1120 310 C1210 310 1230 220 1340 220" fill="none" stroke="#8fb0ee" stroke-opacity="0.28" stroke-width="2"></path>
-      <circle cx="120" cy="340" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
-      <circle cx="330" cy="270" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
-      <circle cx="1120" cy="310" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
-      <circle cx="1340" cy="220" r="4" fill="#8fb0ee" fill-opacity="0.55"></circle>
-    </svg>
+  <a class="skip" href="#main">رفتن به محتوای صفحه</a>
 
-    <div class="container">
-      <div class="topbar">
-        <a class="brand-link" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=header-logo" aria-label="ایران روتر">
-          <svg class="brand-mark" viewBox="0 0 360 80" fill="currentColor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 20 20"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM13.5 13.5 17 17"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 20 20"><path d="M3 14.5l1.2-3.4A6.8 6.8 0 1 1 8.8 15.8L3 17z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 20 20"><path d="M10 13.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.7 4.7l1 1M14.3 14.3l1 1M4.7 15.3l1-1M14.3 5.7l1-1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16 12.2A6.5 6.5 0 0 1 7.8 4 6.5 6.5 0 1 0 16 12.2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 20 20"><path d="M7 6 3 10l4 4M13 6l4 4-4 4M11.2 4.5l-2.4 11"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 20 20"><path d="M12.6 3.4a4 4 0 0 0-4.9 5L3.5 12.6a1.6 1.6 0 0 0 2.3 2.3L10 10.7a4 4 0 0 0 5-4.9l-2.2 2.2-2-.5-.5-2z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 20 20"><path d="M4.5 7.5h11a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5V9a1.5 1.5 0 0 1 1.5-1.5zM10 4v3.5M7.5 11.2h.01M12.5 11.2h.01"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 20 20"><path d="M10 2.8 16.5 6.5v7L10 17.2 3.5 13.5v-7zM3.5 6.5 10 10.2l6.5-3.7M10 10.2v7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><path d="M7.5 7.5V5A1.5 1.5 0 0 1 9 3.5h6A1.5 1.5 0 0 1 16.5 5v6a1.5 1.5 0 0 1-1.5 1.5h-2.5M5 7.5h6A1.5 1.5 0 0 1 12.5 9v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V9A1.5 1.5 0 0 1 5 7.5z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 20 20"><path d="M11.5 4.5h4V8.5M15.5 4.5 9.5 10.5M13.5 11.5v3.2a.8.8 0 0 1-.8.8H5.3a.8.8 0 0 1-.8-.8V7.3a.8.8 0 0 1 .8-.8h3.2"/></symbol>
+    <symbol id="i-tri-l" viewBox="0 0 24 24"><path d="M13.98 5.32 10.77 8.53 8.8 10.49c-.83.83-.83 2.18 0 3.01l5.18 5.18c.68.68 1.84.19 1.84-.76V6.08c0-.96-1.16-1.44-1.84-.76Z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand-logo" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=header-logo" aria-label="ایران روتر، وب‌سایت رسمی">
+        <svg viewBox="0 0 1006.6 274.623" fill="currentColor" aria-hidden="true" focusable="false">
+          <g transform="translate(0 50.327) scale(2.83095)">
             <rect x="53.42" y="6.47" width="7.93" height="25.64" transform="translate(76.67 -38.1) rotate(90)"></rect>
             <path d="M22.46,41v7.93s52.42,0,52.42,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39H22.46Z"></path>
             <path d="M27.4,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7L0,55.85l13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
-            <path d="M94.45,29.03v7.31c0,6.42,4.8,11.72,11.01,12.48.51.08,1.04.11,1.57.11h23.13s0-7.93,0-7.93h-19.32c-2.92,0-5.29-2.32-5.38-5.22v-6.19c0-3.55,2.88-6.43,6.43-6.43h29.5s0-7.92,0-7.92h-33.15c-.96,0-1.89.1-2.79.28-6.28,1.29-11,6.85-11,13.51Z"></path>
-            <path d="M141.44,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
-            <path d="M159.44,15.24v37.2c0,3.33-1.59,6.45-4.27,8.42l-24.25,18.37-6.36-8.55,16.51-12.55,2.39-1.8,1.19-.91s.08-.07.12-.1c2.31-1.98,3.66-4.87,3.66-7.94V15.24h11.01Z"></path>
             <rect x="299.51" y="47.65" width="7.93" height="25.64" transform="translate(363.94 -243) rotate(90)"></rect>
             <rect x="240.63" width="11.01" height="48.93"></rect>
             <rect x="344.57" width="11.01" height="48.93"></rect>
@@ -572,88 +936,226 @@
             <path d="M205.18,56.5v7.93h-14.59c-13.32,0-24.11-10.79-24.11-24.11V15.24h11v24.34c0,9.34,7.57,16.92,16.92,16.92h10.78Z"></path>
             <path d="M275.51,41v7.93s49.49,0,49.49,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39h-45.68Z"></path>
             <path d="M277.63,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
-          </svg>
+            <g fill="var(--brand)">
+              <path d="M94.45,29.03v7.31c0,6.42,4.8,11.72,11.01,12.48.51.08,1.04.11,1.57.11h23.13s0-7.93,0-7.93h-19.32c-2.92,0-5.29-2.32-5.38-5.22v-6.19c0-3.55,2.88-6.43,6.43-6.43h29.5s0-7.92,0-7.92h-33.15c-.96,0-1.89.1-2.79.28-6.28,1.29-11,6.85-11,13.51Z"></path>
+              <path d="M141.44,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+              <path d="M159.44,15.24v37.2c0,3.33-1.59,6.45-4.27,8.42l-24.25,18.37-6.36-8.55,16.51-12.55,2.39-1.8,1.19-.91s.08-.07.12-.1c2.31-1.98,3.66-4.87,3.66-7.94V15.24h11.01Z"></path>
+            </g>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="پیوندهای اصلی">
+        <a href="#projects" aria-current="page">پروژه‌ها</a>
+        <a href="#quickstart">شروع سریع</a>
+        <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-models">مدل‌ها</a>
+        <a href="https://iranrouter.com/fa/pricing?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-pricing">تعرفه‌ها</a>
+        <a href="https://iranrouter.com/fa/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-docs">مستندات</a>
+        <a href="https://iranrouter.com/fa/blog?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-blog">بلاگ</a>
+      </nav>
+
+      <div class="top-end">
+        <a class="btn-chat" href="https://chat.iranrouter.com">
+          <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span>چت</span>
         </a>
-
-        <nav class="nav-actions" aria-label="پیوندهای اصلی">
-          <a class="nav-link" href="https://iranrouter.com/fa/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-docs">مستندات</a>
-          <a class="nav-link" href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=nav-models">مدل‌ها</a>
-          <a class="nav-link" href="https://github.com/IranRouter">گیت‌هاب</a>
-          <button type="button" class="theme-btn" id="theme-toggle" aria-label="تغییر تم صفحه">تم تیره</button>
-        </nav>
-      </div>
-
-      <div class="hero-content">
-        <h1>پروژه‌های متن‌باز ایران روتر</h1>
-        <p>مجموعه رسمی ابزارها، نمونه‌کدها، فایل‌های تنظیم و قالب‌های آماده برای اتصال سریع و امن به بیش از ۵۷۰ مدل هوش مصنوعی با یک کلید <code>ir-</code> و پرداخت ریالی در <strong>iranrouter.com</strong>.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#projects">مرور پروژه‌ها</a>
-          <a class="btn btn-ghost" href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=hero-cta">ورود به سایت رسمی ایران روتر</a>
-        </div>
+        <a class="sq-btn" href="https://github.com/IranRouter" aria-label="سازمان ایران روتر در گیت‌هاب" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <button type="button" class="sq-btn" id="theme-toggle" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+          <svg class="i" id="theme-icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <a class="btn-key" href="https://iranrouter.com/app/login?next=%2Fapp%2Fkeys">
+          <span class="long">دریافت کلید هوش مصنوعی</span>
+          <span class="short">دریافت کلید</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="projects-heading">مخازن رسمی و آماده استفاده</h2>
-          <p>تمام مخازن با تست‌های آفلاین، اسکن امنیتی خودکار و مستندات دوزبانه فارسی و انگلیسی نگهداری می‌شوند.</p>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <h1>پروژه‌های متن‌باز ایران روتر؛<br>همه ابزارها با یک کلید</h1>
+          <div class="hero-copy">
+            <p>در پرتال متن‌باز ایران روتر، نمونه‌کدها، فایل‌های تنظیم ابزارهای کدنویسی و قالب‌های آماده را <mark class="mark">بدون تحریم و فیلتر</mark> و با پرداخت ریالی در <strong>iranrouter.com</strong> بردارید و سریع پروژه خود را متصل کنید.</p>
+            <div class="hero-actions">
+              <a class="btn btn-copper" href="#projects">
+                <span>مرور پروژه‌ها</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+              <a class="btn btn-soft" href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=hero-models">
+                <span>لیست مدل‌ها</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <svg class="stage-svg" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="1040" cy="-240" r="520" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"></circle>
+            <circle cx="1040" cy="-240" r="610" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"></circle>
+            <circle cx="1040" cy="-240" r="700" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1.5"></circle>
+            <path d="M180 180 C340 160 440 120 620 140 C780 158 880 120 1040 80" fill="none" stroke="#f0a35e" stroke-opacity="0.42" stroke-width="1.8"></path>
+            <path d="M140 210 C320 230 500 180 690 210 C840 232 950 180 1120 160" fill="none" stroke="#8fb0ee" stroke-opacity="0.34" stroke-width="1.6"></path>
+            <circle cx="180" cy="180" r="4.5" fill="#f0a35e" fill-opacity="0.9"></circle>
+            <circle cx="620" cy="140" r="3.5" fill="#ffffff" fill-opacity="0.7"></circle>
+            <circle cx="1040" cy="80" r="3.5" fill="#8fb0ee" fill-opacity="0.8"></circle>
+            <circle cx="690" cy="210" r="4" fill="#8fb0ee" fill-opacity="0.7"></circle>
+          </svg>
+
+          <dl class="stage-stats" aria-label="ایران روتر در چند عدد">
+            <div class="stat">
+              <dt>مدل تصویرسازی و کدنویسی</dt>
+              <dd><bdi>+۵۷۰</bdi></dd>
+            </div>
+            <div class="stat">
+              <dt>توکن مصرفی کاربران ایران روتر</dt>
+              <dd><bdi>+۱۰ میلیارد</bdi></dd>
+            </div>
+            <div class="stat">
+              <dt>کلید API فعال</dt>
+              <dd><bdi>+۱٬۸۰۰</bdi></dd>
+            </div>
+          </dl>
+
+          <div class="mosaic" aria-label="مخازن و اکوسیستم متصل">
+            <a class="tile lit" href="https://iranrouter.github.io/ai-coding-setup/">ai-coding-setup</a>
+            <a class="tile" href="https://github.com/IranRouter/telegram-ai-bot-template">telegram-ai-bot</a>
+            <a class="tile lit" href="https://github.com/IranRouter/examples">examples</a>
+            <a class="tile" href="https://github.com/IranRouter/models.dev">models.dev</a>
+            <a class="tile" href="https://iranrouter.github.io/ai-coding-setup/">Claude Code</a>
+            <a class="tile" href="https://iranrouter.github.io/ai-coding-setup/">Cursor</a>
+            <a class="tile lit" href="https://iranrouter.github.io/ai-coding-setup/">opencode</a>
+            <a class="tile" href="https://github.com/IranRouter/examples/tree/main/python">Python SDK</a>
+            <a class="tile" href="https://github.com/IranRouter/examples/tree/main/node">Node.js SDK</a>
+            <a class="tile lit" href="https://github.com/IranRouter/examples/tree/main/go">Go Client</a>
+          </div>
         </div>
       </div>
-
-      <div class="controls">
-        <div class="chips" role="group" aria-label="فیلتر بر اساس دسته">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">همه</button>
-          <button type="button" class="chip" data-filter="api" aria-pressed="false">نمونه‌کد API</button>
-          <button type="button" class="chip" data-filter="coding" aria-pressed="false">ابزارهای کدنویسی</button>
-          <button type="button" class="chip" data-filter="bot" aria-pressed="false">ربات و اتوماسیون</button>
-          <button type="button" class="chip" data-filter="data" aria-pressed="false">کاتالوگ مدل‌ها</button>
-        </div>
-        <input type="search" id="search-input" class="search-input" placeholder="جست‌وجو در پروژه‌ها (مثلاً تلگرام، Cursor، Go)..." aria-label="جست‌وجو در پروژه‌ها">
-      </div>
-
-      <div class="repo-grid" id="repo-grid"></div>
     </section>
 
-    <section class="quickstart" aria-labelledby="quickstart-heading">
-      <div class="section-head" style="margin-bottom: 4px;">
-        <div>
-          <h2 id="quickstart-heading">شروع در یک دقیقه</h2>
-          <p>درگاه ایران روتر با OpenAI SDK سازگار است؛ فقط آدرس پایه را روی <code>https://iranrouter.com/v1</code> و کلید <code>ir-</code> خود را تنظیم کنید.</p>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="projects-heading">نقشه مخازن متن‌باز</h2>
+            <p>تمام مخازن رسمی ایران روتر با تست‌های آفلاین، اسکن امنیتی خودکار (<code>gitleaks</code>) و مستندات دوزبانه فارسی و انگلیسی نگهداری می‌شوند.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="tab-bar">
-        <div class="tabs" role="tablist" aria-label="نمونه کد">
-          <button type="button" class="tab" role="tab" data-lang="python" aria-selected="true">Python</button>
-          <button type="button" class="tab" role="tab" data-lang="node" aria-selected="false">Node.js</button>
-          <button type="button" class="tab" role="tab" data-lang="curl" aria-selected="false">cURL</button>
-          <button type="button" class="tab" role="tab" data-lang="claude" aria-selected="false">Claude Code</button>
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="فیلتر بر اساس دسته">
+            <button type="button" class="tab" role="tab" data-filter="all" aria-selected="true">همه مخازن</button>
+            <button type="button" class="tab" role="tab" data-filter="coding" aria-selected="false">ابزارهای کدنویسی</button>
+            <button type="button" class="tab" role="tab" data-filter="bot" aria-selected="false">ربات و اتوماسیون</button>
+            <button type="button" class="tab" role="tab" data-filter="api" aria-selected="false">نمونه‌کد API</button>
+            <button type="button" class="tab" role="tab" data-filter="data" aria-selected="false">کاتالوگ مدل‌ها</button>
+          </div>
+          <label class="search-box">
+            <svg class="i" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input type="search" id="search-input" placeholder="جست‌وجو در پروژه‌ها..." aria-label="جست‌وجو در پروژه‌ها">
+          </label>
         </div>
-        <button type="button" class="copy-btn" id="copy-code">کپی کد</button>
+
+        <div class="repo-grid" id="repo-grid"></div>
       </div>
-      <pre id="code-output" aria-live="polite"></pre>
+    </section>
+
+    <section class="section" id="quickstart" aria-labelledby="quickstart-heading">
+      <div class="wrap">
+        <div class="split-code">
+          <div>
+            <div class="section-head" style="margin-bottom: 18px;">
+              <div>
+                <h2 id="quickstart-heading">شروع در یک دقیقه</h2>
+                <p>ایران روتر با API رسمی OpenAI سازگار است. فقط نشانی پایه را روی <code>https://iranrouter.com/v1</code> و کلید <code>ir-</code> خود را تنظیم کنید.</p>
+              </div>
+            </div>
+            <div class="doc-list">
+              <a class="doc-row" href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=docs-quickstart">
+                <span>شروع سریع در مستندات ایران روتر</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+              <a class="doc-row" href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=docs-models">
+                <span>فهرست و مقایسه بیش از ۵۷۰ مدل</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+              <a class="doc-row" href="https://iranrouter.github.io/ai-coding-setup/">
+                <span>تولیدکننده آفلاین تنظیمات Cursor و Claude Code</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+              <a class="doc-row" href="https://iranrouter.com/en/docs/errors?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=docs-errors">
+                <span>راهنمای خطاها (Errors Reference)</span>
+                <svg class="tri" aria-hidden="true"><use href="#i-tri-l"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-head">
+              <div class="term-tabs" role="tablist" aria-label="زبان نمونه کد">
+                <button type="button" class="term-tab" role="tab" data-lang="python" aria-selected="true">Python</button>
+                <button type="button" class="term-tab" role="tab" data-lang="node" aria-selected="false">Node.js</button>
+                <button type="button" class="term-tab" role="tab" data-lang="go" aria-selected="false">Go</button>
+                <button type="button" class="term-tab" role="tab" data-lang="curl" aria-selected="false">cURL</button>
+                <button type="button" class="term-tab" role="tab" data-lang="claude" aria-selected="false">Claude Code</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code">
+                <svg class="i" style="width:15px;height:15px" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <span id="copy-label">کپی</span>
+              </button>
+            </div>
+            <pre id="code-output" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <strong>ایران روتر | IranRouter Open Source</strong>
-          <p class="footer-note">تنها وب‌سایت رسمی برند ایران روتر <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-fa">iranrouter.com</a> است.</p>
-          <p class="en-note">Official AI API gateway for Iran — one ir- key for 570+ models, paid in Rial.</p>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h3>ایران روتر</h3>
+          <p style="margin:0 0 10px; line-height:1.8;">ایران روتر درگاه رسمی API هوش مصنوعی برای توسعه‌دهندگان ایرانی است: یک کلید <code>ir-</code>، دسترسی پایدار به بیش از ۵۷۰ مدل جهانی و پرداخت ریالی بدون کارت ارزی.</p>
+          <p style="margin:0; font-size:0.84rem; color:var(--ink-3);">تنها وب‌سایت رسمی برند ایران روتر <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-official"><strong>iranrouter.com</strong></a> است.</p>
         </div>
-        <div class="footer-links">
-          <a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-docs">شروع سریع</a>
-          <a href="https://iranrouter.com/en/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-docs-en">Docs (EN)</a>
-          <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-models">فهرست مدل‌ها</a>
-          <a href="https://github.com/IranRouter">GitHub</a>
-          <a href="https://t.me/IranRouter">Telegram</a>
-          <a href="https://x.com/IranRouter">X</a>
+        <div class="foot-col">
+          <h3>مخازن گیت‌هاب</h3>
+          <ul>
+            <li><a href="https://github.com/IranRouter/ai-coding-setup">ai-coding-setup</a></li>
+            <li><a href="https://github.com/IranRouter/telegram-ai-bot-template">telegram-ai-bot-template</a></li>
+            <li><a href="https://github.com/IranRouter/examples">examples</a></li>
+            <li><a href="https://github.com/IranRouter/models.dev">models.dev</a></li>
+          </ul>
         </div>
+        <div class="foot-col">
+          <h3>مستندات و دسترسی</h3>
+          <ul>
+            <li><a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-quickstart">شروع سریع فارسی</a></li>
+            <li><a href="https://iranrouter.com/en/docs?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-docs-en">Documentation (EN)</a></li>
+            <li><a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=oss-portal&amp;utm_content=footer-models">فهرست مدل‌ها</a></li>
+            <li><a href="https://chat.iranrouter.com">چت مستقیم</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>کانال‌های رسمی</h3>
+          <ul>
+            <li><a href="https://github.com/IranRouter">GitHub</a></li>
+            <li><a href="https://t.me/IranRouter">Telegram</a></li>
+            <li><a href="https://ble.ir/IranRouter">Bale</a></li>
+            <li><a href="https://x.com/IranRouter">X (Twitter)</a></li>
+            <li><a href="https://instagram.com/IranRouter">Instagram</a></li>
+            <li><a href="https://youtube.com/@IranRouter">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 ایران روتر (IranRouter)</span>
+        <span>میزبانی‌شده روی GitHub Pages با فونت متن‌باز وزیرمتن (Vazirmatn)</span>
       </div>
     </div>
   </footer>
@@ -667,6 +1169,7 @@
           name: "ai-coding-setup",
           category: "coding",
           tag: "ابزارهای کدنویسی",
+          icon: "i-wrench",
           desc: "فایل‌های تنظیم آماده برای Claude Code، opencode، Codex CLI، Continue، Cursor و Cline همراه با ابزار بررسی آفلاین و تولیدکننده مرورگری کانفیگ.",
           descEn: "Ready-to-use configs, offline setup checker, and browser config generator for popular AI coding tools.",
           primaryLabel: "باز کردن تولیدکننده کانفیگ",
@@ -678,9 +1181,10 @@
           name: "telegram-ai-bot-template",
           category: "bot",
           tag: "ربات و اتوماسیون",
+          icon: "i-bot",
           desc: "قالب ربات دستیار هوش مصنوعی تلگرام بدون وابستگی خارجی؛ دارای حافظه SQLite، تغییر مدل (/model)، شخصیت‌های آماده (/persona)، سقف مصرف روزانه و Docker امن.",
           descEn: "Zero-dependency, hardened Telegram AI assistant template with SQLite memory, model switcher, personas, budgets, and Docker.",
-          primaryLabel: "مشاهده مخزن",
+          primaryLabel: "مشاهده مخزن در GitHub",
           primaryUrl: "https://github.com/IranRouter/telegram-ai-bot-template",
           repoUrl: "https://github.com/IranRouter/telegram-ai-bot-template",
           keywords: "telegram bot assistant docker sqlite ربات دستیار اتوماتیک تلگرام"
@@ -689,9 +1193,10 @@
           name: "examples",
           category: "api",
           tag: "نمونه‌کد API",
+          icon: "i-code",
           desc: "نمونه‌کدهای رسمی اتصال به API ایران روتر در Python، Node.js و Go همراه با استریم SSE، فراخوانی تابع (Function Calling)، راهنمای Claude Code و n8n.",
           descEn: "Official API examples in Python, Node.js, and Go with streaming, function calling, offline tests, and CI.",
-          primaryLabel: "مشاهده مخزن",
+          primaryLabel: "مشاهده مخزن در GitHub",
           primaryUrl: "https://github.com/IranRouter/examples",
           repoUrl: "https://github.com/IranRouter/examples",
           keywords: "python node javascript go n8n claude code streaming function calling نمونه کد"
@@ -700,9 +1205,10 @@
           name: "models.dev",
           category: "data",
           tag: "کاتالوگ مدل‌ها",
+          icon: "i-cube",
           desc: "پایگاه داده متن‌باز و ساختاریافته مدل‌های هوش مصنوعی برای توسعه‌دهندگان و ابزارهای سازگار با کاتالوگ مدل‌ها.",
           descEn: "An open-source database of AI models maintained with IranRouter compatibility.",
-          primaryLabel: "مشاهده مخزن",
+          primaryLabel: "مشاهده مخزن در GitHub",
           primaryUrl: "https://github.com/IranRouter/models.dev",
           repoUrl: "https://github.com/IranRouter/models.dev",
           keywords: "models database catalog مدلها کاتالوگ پایگاه داده"
@@ -714,12 +1220,12 @@
           'from openai import OpenAI',
           '',
           'client = OpenAI(',
-          '    api_key="ir-...",',
-          '    base_url="https://iranrouter.com/v1",',
+          '    api_key="ir-...",                    # ← your IranRouter key',
+          '    base_url="https://iranrouter.com/v1" # ← instead of api.openai.com',
           ')',
           'resp = client.chat.completions.create(',
           '    model="deepseek/deepseek-v4-flash:free",',
-          '    messages=[{"role": "user", "content": "سلام! خودت را معرفی کن."}],',
+          '    messages=[{"role": "user", "content": "سلام!"}],',
           ')',
           'print(resp.choices[0].message.content)'
         ].join("\n"),
@@ -732,9 +1238,18 @@
           '});',
           'const resp = await client.chat.completions.create({',
           '  model: "deepseek/deepseek-v4-flash:free",',
-          '  messages: [{ role: "user", content: "سلام! خودت را معرفی کن." }],',
+          '  messages: [{ role: "user", content: "سلام!" }],',
           '});',
           'console.log(resp.choices[0].message.content);'
+        ].join("\n"),
+        go: [
+          'cfg, err := iranrouter.LoadConfig()',
+          'if err != nil { log.Fatal(err) }',
+          'client, err := iranrouter.NewClient(cfg)',
+          'resp, err := client.ChatCompletion(ctx, iranrouter.ChatRequest{',
+          '    Model:    cfg.Model,',
+          '    Messages: []iranrouter.Message{{Role: "user", Content: "سلام!"}},',
+          '})'
         ].join("\n"),
         curl: [
           'curl https://iranrouter.com/v1/chat/completions \\',
@@ -755,13 +1270,26 @@
       var searchEl = document.getElementById("search-input");
       var codeOutEl = document.getElementById("code-output");
       var copyBtn = document.getElementById("copy-code");
+      var copyLabel = document.getElementById("copy-label");
       var themeBtn = document.getElementById("theme-toggle");
+      var themeIcon = document.getElementById("theme-icon");
 
-      function el(tag, className, text) {
+      function makeEl(tag, className, text) {
         var node = document.createElement(tag);
         if (className) node.className = className;
         if (text !== undefined) node.textContent = text;
         return node;
+      }
+
+      function makeIcon(symbolId, className) {
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("class", className || "i");
+        svg.setAttribute("aria-hidden", "true");
+        var use = document.createElementNS(ns, "use");
+        use.setAttribute("href", "#" + symbolId);
+        svg.appendChild(use);
+        return svg;
       }
 
       function renderRepos() {
@@ -777,42 +1305,51 @@
         });
 
         if (filtered.length === 0) {
-          gridEl.appendChild(el("div", "empty-state", "پروژه‌ای با این فیلتر پیدا نشد. عبارت جست‌وجو را تغییر دهید."));
+          gridEl.appendChild(makeEl("div", "empty-state", "مخزنی با این فیلتر پیدا نشد. عبارت جست‌وجو را تغییر دهید."));
           return;
         }
 
         filtered.forEach(function (repo) {
-          var card = el("article", "repo-item");
-          var body = el("div");
-          var top = el("div", "repo-top");
-          top.appendChild(el("h3", "repo-name", repo.name));
-          top.appendChild(el("span", "repo-tag", repo.tag));
-          body.appendChild(top);
-          body.appendChild(el("p", "repo-desc", repo.desc));
-          body.appendChild(el("p", "repo-desc-en", repo.descEn));
+          var card = makeEl("article", "repo-card");
+          var body = makeEl("div");
 
-          var links = el("div", "repo-links");
-          var primary = el("a", "repo-link-primary", repo.primaryLabel);
+          var head = makeEl("div", "repo-head");
+          var titleWrap = makeEl("div", "repo-title-wrap");
+          var icoWrap = makeEl("span", "repo-ico");
+          icoWrap.appendChild(makeIcon(repo.icon, "i"));
+          titleWrap.appendChild(icoWrap);
+          titleWrap.appendChild(makeEl("h3", "repo-title", repo.name));
+          head.appendChild(titleWrap);
+          head.appendChild(makeEl("span", "repo-cat", repo.tag));
+
+          body.appendChild(head);
+          body.appendChild(makeEl("p", "repo-desc", repo.desc));
+          body.appendChild(makeEl("p", "repo-desc-en", repo.descEn));
+
+          var foot = makeEl("div", "repo-meta-links");
+          var primary = makeEl("a", "repo-action");
           primary.href = repo.primaryUrl;
-          links.appendChild(primary);
+          primary.appendChild(makeEl("span", "", repo.primaryLabel));
+          primary.appendChild(makeIcon("i-tri-l", "tri"));
+          foot.appendChild(primary);
 
           if (repo.primaryUrl !== repo.repoUrl) {
-            var secondary = el("a", "repo-link-secondary", "کد منبع در GitHub");
+            var secondary = makeEl("a", "repo-sub", "کد منبع در GitHub");
             secondary.href = repo.repoUrl;
-            links.appendChild(secondary);
+            foot.appendChild(secondary);
           }
 
           card.appendChild(body);
-          card.appendChild(links);
+          card.appendChild(foot);
           gridEl.appendChild(card);
         });
       }
 
-      document.querySelectorAll(".chip").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          activeFilter = chip.getAttribute("data-filter") || "all";
-          document.querySelectorAll(".chip").forEach(function (c) {
-            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeFilter = tab.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".tab").forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
           });
           renderRepos();
         });
@@ -820,10 +1357,10 @@
 
       searchEl.addEventListener("input", renderRepos);
 
-      document.querySelectorAll(".tab").forEach(function (tab) {
+      document.querySelectorAll(".term-tab").forEach(function (tab) {
         tab.addEventListener("click", function () {
           var lang = tab.getAttribute("data-lang") || "python";
-          document.querySelectorAll(".tab").forEach(function (t) {
+          document.querySelectorAll(".term-tab").forEach(function (t) {
             t.setAttribute("aria-selected", t === tab ? "true" : "false");
           });
           codeOutEl.textContent = SNIPPETS[lang] || SNIPPETS.python;
@@ -832,38 +1369,40 @@
 
       copyBtn.addEventListener("click", function () {
         if (!navigator.clipboard) {
-          copyBtn.textContent = "دستی کپی کنید";
+          copyLabel.textContent = "دستی کپی کنید";
           return;
         }
         navigator.clipboard.writeText(codeOutEl.textContent).then(function () {
-          copyBtn.textContent = "کپی شد";
-          setTimeout(function () { copyBtn.textContent = "کپی کد"; }, 1600);
+          copyLabel.textContent = "کپی شد";
+          setTimeout(function () { copyLabel.textContent = "کپی"; }, 1600);
         });
       });
 
-      function applyTheme(theme) {
-        if (theme === "dark" || theme === "light") {
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-          (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        themeBtn.textContent = isDark ? "تم روشن" : "تم تیره";
+      function isDarkNow() {
+        var explicit = document.documentElement.getAttribute("data-theme");
+        if (explicit === "dark") return true;
+        if (explicit === "light") return false;
+        return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      }
+
+      function syncThemeIcon() {
+        var useEl = themeIcon.querySelector("use");
+        if (useEl) useEl.setAttribute("href", isDarkNow() ? "#i-sun" : "#i-moon");
       }
 
       try {
-        var saved = localStorage.getItem("ir-gh-theme");
-        if (saved === "dark" || saved === "light") applyTheme(saved);
-        else applyTheme("");
-      } catch (e) {
-        applyTheme("");
-      }
+        var saved = localStorage.getItem("ir-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+      syncThemeIcon();
 
       themeBtn.addEventListener("click", function () {
-        var currentDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-          (!document.documentElement.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var next = currentDark ? "light" : "dark";
-        applyTheme(next);
-        try { localStorage.setItem("ir-gh-theme", next); } catch (e) {}
+        var next = isDarkNow() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("ir-theme", next); } catch (e) {}
+        syncThemeIcon();
       });
 
       codeOutEl.textContent = SNIPPETS.python;

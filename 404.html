@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>صفحه پیدا نشد | ایران روتر</title>
   <style>
     @font-face {
@@ -20,36 +21,44 @@
       display: grid;
       place-items: center;
       font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
-      background: #f5f7fb;
-      color: #111b2e;
+      background: #ffffff;
+      color: #151a26;
       text-align: center;
       padding: 24px;
     }
     @media (prefers-color-scheme: dark) {
-      body { background: #0a111f; color: #eaf0fb; }
-      a.btn-alt { color: #9fc0f7; border-color: #233352; }
+      body { background: #0d1424; color: #eceef6; }
+      .box { border-color: rgba(180, 195, 235, 0.16); background: #141d30; }
+      a.btn-alt { color: #eceef6; border-color: rgba(180, 195, 235, 0.28); background: rgba(255, 255, 255, 0.05); }
     }
-    h1 { font-size: 2.2rem; margin: 0 0 10px; font-weight: 800; }
-    p { margin: 0 0 24px; opacity: 0.8; }
+    .box {
+      border: 1px solid #eaecf0;
+      padding: 44px 36px;
+      max-width: 520px;
+      width: 100%;
+    }
+    h1 { font-size: 2rem; margin: 0 0 12px; font-weight: 800; }
+    p { margin: 0 0 26px; color: #465268; }
+    @media (prefers-color-scheme: dark) { p { color: #a9b2c6; } }
     .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     a {
       display: inline-block;
-      padding: 11px 20px;
-      border-radius: 10px;
+      padding: 12px 20px;
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.92rem;
     }
-    a.btn-main { background: #27457f; color: #fff; }
-    a.btn-alt { border: 1px solid #d6deec; color: #27457f; }
+    a.btn-main { background: #c7682b; color: #fff; }
+    a.btn-alt { border: 1px solid #d2d7e0; background: #f4f6fb; color: #151a26; }
   </style>
 </head>
 <body>
-  <main>
+  <main class="box">
     <h1>۴۰۴ — این صفحه پیدا نشد</h1>
-    <p>برای مرور پروژه‌های متن‌باز ایران روتر یا ورود به سایت رسمی از پیوندهای زیر استفاده کنید.</p>
+    <p>برای مرور پروژه‌های متن‌باز ایران روتر یا ورود به وب‌سایت رسمی از پیوندهای زیر استفاده کنید.</p>
     <div class="links">
-      <a class="btn-main" href="/">صفحه اصلی پروژه‌ها</a>
-      <a class="btn-alt" href="https://iranrouter.com/fa">سایت رسمی ایران روتر</a>
+      <a class="btn-main" href="/">پرتال پروژه‌های ایران روتر</a>
+      <a class="btn-alt" href="https://iranrouter.com/fa">وب‌سایت رسمی ایران روتر</a>
     </div>
   </main>
 </body>

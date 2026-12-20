@@ -40,6 +40,8 @@ jobs:
           assert re.search(r"ایران[\u200c\u200d\u200e\u200f]+روتر|ایرانروتر", html) is None, "Use plain space in ایران روتر"
           font = pathlib.Path("assets/fonts/Vazirmatn-Variable.woff2")
           assert font.is_file() and font.stat().st_size > 50000, "Missing Vazirmatn woff2 font"
+          assert pathlib.Path("favicon.svg").is_file(), "Missing favicon.svg"
+          assert "favicon.svg" in html, "HTML must link favicon.svg"
           print("Portal validation passed.")
           '
 
@@ -57,7 +59,7 @@ jobs:
       - name: Stage public site files
         run: |
           mkdir -p _site
-          cp index.html 404.html .nojekyll _site/
+          cp index.html 404.html favicon.svg .nojekyll _site/
           cp -r assets _site/
       - uses: actions/configure-pages@v6.0.0
       - uses: actions/upload-pages-artifact@v5.0.1
