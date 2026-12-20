@@ -451,12 +451,15 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(16, 24, 41, 0.45);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1000px) {
+      .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
       .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -931,6 +934,7 @@
     <symbol id="tl-claude" viewBox="0 0 20 20"><g stroke="#D97757" stroke-width="1.75" stroke-linecap="round"><line x1="13" y1="10" x2="18.6" y2="10"/><line x1="12.6" y1="11.5" x2="15.63" y2="13.25"/><line x1="11.5" y1="12.6" x2="14.3" y2="17.45"/><line x1="10" y1="13" x2="10" y2="16.5"/><line x1="8.5" y1="12.6" x2="5.7" y2="17.45"/><line x1="7.4" y1="11.5" x2="4.37" y2="13.25"/><line x1="7" y1="10" x2="1.4" y2="10"/><line x1="7.4" y1="8.5" x2="4.37" y2="6.75"/><line x1="8.5" y1="7.4" x2="5.7" y2="2.55"/><line x1="10" y1="7" x2="10" y2="3.5"/><line x1="11.5" y1="7.4" x2="14.3" y2="2.55"/><line x1="12.6" y1="8.5" x2="15.63" y2="6.75"/></g></symbol>
     <symbol id="tl-cursor" viewBox="0 0 20 20"><polygon points="10,1.6 17.27,5.8 17.27,14.2 10,18.4 2.73,14.2 2.73,5.8" fill="currentColor" stroke="none"/><path d="M10 10 17.27 5.8M10 10v8.4M10 10 2.73 5.8" stroke="#101829" stroke-width="1.3" stroke-linecap="round"/><polygon points="10,1.6 17.27,5.8 10,10 2.73,5.8" fill="#ffffff" fill-opacity=".28" stroke="none"/></symbol>
     <symbol id="tl-curl" viewBox="0 0 20 20"><rect x="2.2" y="3.4" width="15.6" height="13.2" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 8.1 8.6 10 6 11.9M10.6 12.6h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-n8n" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="#EA4B71" stroke="none"/><circle cx="12" cy="7" r="2.2" fill="#EA4B71" stroke="none"/><circle cx="19" cy="12" r="2.2" fill="#EA4B71" stroke="none"/><circle cx="12" cy="17" r="2.2" fill="#EA4B71" stroke="none"/><path d="M7.1 10.6 9.9 8.4M14.1 8.4l2.8 2.2M7.1 13.4l2.8 2.2M14.1 15.6l2.8-2.2" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="tl-term" viewBox="0 0 20 20"><path d="M4.5 6l3.5 3.5L4.5 13M10 14h5.5"/></symbol>
   </svg>
 
@@ -1042,7 +1046,9 @@
             <a class="tile" href="https://github.com/IranRouter/examples"><svg class="i" aria-hidden="true"><use href="#i-code"></use></svg><span>examples</span></a>
             <a class="tile" href="https://github.com/IranRouter/models.dev"><svg class="i" aria-hidden="true"><use href="#i-cube"></use></svg><span>models.dev</span></a>
             <a class="tile" href="https://iranrouter.github.io/ai-coding-setup/"><svg class="i" aria-hidden="true"><use href="#tl-claude"></use></svg><span>Claude Code</span></a>
+            <a class="tile" href="https://github.com/IranRouter/n8n-nodes-iranrouter"><svg class="i" aria-hidden="true"><use href="#i-n8n"></use></svg><span>n8n Node</span></a>
             <a class="tile lit" href="https://iranrouter.github.io/ai-coding-setup/"><svg class="i" aria-hidden="true"><use href="#tl-cursor"></use></svg><span>Cursor</span></a>
+            <a class="tile" href="https://iranrouter.github.io/ai-coding-setup/"><svg class="i" aria-hidden="true"><use href="#tl-term"></use></svg><span>opencode</span></a>
             <a class="tile" href="https://github.com/IranRouter/examples/tree/main/python"><svg class="i" aria-hidden="true"><use href="#tl-python"></use></svg><span>Python SDK</span></a>
             <a class="tile" href="https://github.com/IranRouter/examples/tree/main/node"><svg class="i" aria-hidden="true"><use href="#tl-node"></use></svg><span>Node.js SDK</span></a>
             <a class="tile lit" href="https://github.com/IranRouter/examples/tree/main/go"><svg class="i" aria-hidden="true"><use href="#tl-go"></use></svg><span>Go Client</span></a>
@@ -1142,6 +1148,7 @@
           <h3>مخازن گیت‌هاب</h3>
           <ul>
             <li><a href="https://github.com/IranRouter/awesome-ai-iran">awesome-ai-iran</a></li>
+            <li><a href="https://github.com/IranRouter/n8n-nodes-iranrouter">n8n-nodes-iranrouter</a></li>
             <li><a href="https://github.com/IranRouter/ai-coding-setup">ai-coding-setup</a></li>
             <li><a href="https://github.com/IranRouter/telegram-ai-bot-template">telegram-ai-bot-template</a></li>
             <li><a href="https://github.com/IranRouter/examples">examples</a></li>
@@ -1204,6 +1211,18 @@
           primaryUrl: "https://iranrouter.github.io/ai-coding-setup/",
           repoUrl: "https://github.com/IranRouter/ai-coding-setup",
           keywords: "cursor claude code opencode codex continue cline کدنویسی تنظیمات"
+        },
+        {
+          name: "n8n-nodes-iranrouter",
+          category: "bot",
+          tag: "ربات و اتوماسیون",
+          icon: "i-n8n",
+          desc: "نود اختصاصی n8n برای اتصال مستقیم ورک‌فلوهای اتوماسیون به ایران روتر؛ شامل Credential با تست اتصال رایگان، Chat Completion، JSON Mode و لیست مدل‌ها.",
+          descEn: "Zero-runtime-dependency n8n community node for IranRouter with credential test, dynamic model loading, and JSON Mode.",
+          primaryLabel: "مشاهده مخزن در GitHub",
+          primaryUrl: "https://github.com/IranRouter/n8n-nodes-iranrouter",
+          repoUrl: "https://github.com/IranRouter/n8n-nodes-iranrouter",
+          keywords: "n8n node workflow automation community اتوماسیون ورکفلو نود"
         },
         {
           name: "telegram-ai-bot-template",
